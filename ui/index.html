@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Feedback Sorter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="card-header">
+        <span class="eyebrow">Smart Feedback Sorter</span>
+        <h1>Share Your Feedback</h1>
+        <p class="subtitle">
+          Submit feedback below. Our n8n + Groq AI workflow classifies sentiment, category, urgency, and generates a summary in real time.
+        </p>
+      </header>
+
+      <form id="feedback-form" class="form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Abdul Wahab" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Feedback Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            placeholder="Describe your experience, bug report, complaint, or feature idea..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="submit-btn" type="submit" class="btn-primary">
+            <span id="btn-spinner" class="spinner hidden" aria-hidden="true"></span>
+            <span id="btn-text">Submit Feedback</span>
+          </button>
+          <button id="clear-btn" type="button" class="btn-secondary">Clear</button>
+        </div>
+      </form>
+
+      <div id="loading-banner" class="banner banner-loading hidden" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Sending feedback to n8n and waiting for LLM classification...</span>
+      </div>
+
+      <div id="error-banner" class="banner banner-error hidden" role="alert">
+        <strong>Could not process feedback</strong>
+        <p id="error-message"></p>
+      </div>
+
+      <section id="result-card" class="result-card hidden" aria-live="polite">
+        <div class="result-header">
+          <h2>Sorted Result</h2>
+          <span class="result-status">Saved to Google Sheet</span>
+        </div>
+
+        <div class="badges">
+          <div class="badge-group">
+            <span class="badge-label">Sentiment</span>
+            <span id="badge-sentiment" class="badge"></span>
+          </div>
+          <div class="badge-group">
+            <span class="badge-label">Category</span>
+            <span id="badge-category" class="badge badge-category"></span>
+          </div>
+          <div class="badge-group">
+            <span class="badge-label">Urgency</span>
+            <span id="badge-urgency" class="badge"></span>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <span class="badge-label">Summary</span>
+          <p id="result-summary"></p>
+        </div>
+
+        <p id="urgent-note" class="urgent-note hidden">
+          High urgency detected — an urgent alert email has been sent to the support team.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

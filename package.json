@@ -1,0 +1,9 @@
+{
+  "name": "smart-feedback-automation",
+  "version": "1.0.0",
+  "description": "Local UI and n8n workflow for Assignment 08: Smart Feedback Sorter",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
